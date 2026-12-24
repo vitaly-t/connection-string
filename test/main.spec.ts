@@ -259,7 +259,7 @@ describe('user', () => {
         expect(parse('First%20name%3F@')).toEqual({user: 'First name?'});
     });
     it('must support special symbols', () => {
-        expect(parse('A9z$-_.+!*\'()@')).toEqual({user: 'A9z$-_. !*\'()'});
+        expect(parse('A9z$-_.+!*\'()~@')).toEqual({user: 'A9z$-_. !*\'()~'});
     });
 });
 
@@ -304,11 +304,14 @@ describe('path', () => {
         expect(parse('/one%20/%3Ftwo')).toEqual({path: ['one ', '?two']});
     });
     it('must support special symbols', () => {
-        expect(parse('/$-_.+!*\'()')).toEqual({path: ['$-_. !*\'()']});
+        expect(parse('/$-_.+!*\'()~')).toEqual({path: ['$-_. !*\'()~']});
     });
 });
 
 describe('params', () => {
+    it('must support special symbols', () => {
+        expect(parse('?$-_.+!*\'()~=$-_.+!*\'()~')).toEqual({params: {'$-_. !*\'()~': '$-_. !*\'()~'}});
+    });
     describe('with repeated names', () => {
         it('must join values into array', () => {
             expect(parse('?one=1&one=2&two=3,4&two=5')).toEqual({
